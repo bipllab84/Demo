@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A beginner-friendly introduction to taxation and the Indian tax system." />
+  <title>Dr Bipllab Roy \| Introduction to Tax</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary: #0d47a1;
+      --secondary: #1565c0;
+      --accent: #f4b400;
+      --light: #f4f7fb;
+      --dark: #0a192f;
+      --white: #ffffff;
+      --glass: rgba(255,255,255,0.15);
+      --shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+    }
+
+    body.dark-mode {
+      --light: #0f172a;
+      --white: #111827;
+      --dark: #f4f4f4;
+      background: #020617;
+      color: #f8fafc;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      overflow-x: hidden;
+      transition: 0.4s ease;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 8%;
+    }
+
+    nav h1 {
+      color: var(--accent);
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--accent);
+    }
+
+    .toggle-btn {
+      background: var(--accent);
+      border: none;
+      padding: 10px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      color: #000;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(rgba(13,71,161,0.85), rgba(21,101,192,0.85)),
+      url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      color: white;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero h2 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: var(--accent);
+      color: #000;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.4s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: gray;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 30px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      transition: 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card i {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: var(--accent);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+
+    .timeline-item {
+      padding: 20px 40px;
+      position: relative;
+      width: 50%;
+    }
+
+    .timeline-item.left {
+      left: 0;
+    }
+
+    .timeline-item.right {
+      left: 50%;
+    }
+
+    .timeline-content {
+      background: var(--white);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .stat-box {
+      padding: 30px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .stat-box h3 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .faq {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .faq-item {
+      background: var(--white);
+      margin-bottom: 15px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-question {
+      padding: 18px 20px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      padding: 0 20px;
+    }
+
+    .faq-answer p {
+      padding: 15px 0;
+    }
+
+    .quiz {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 24px;
+      padding: 40px;
+      margin-top: 40px;
+    }
+
+    .quiz h3 {
+      margin-bottom: 20px;
+    }
+
+    .quiz ul {
+      list-style: none;
+      line-height: 2;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 50px 8%;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap: 30px;
+    }
+
+    footer h3 {
+      margin-bottom: 15px;
+      color: var(--accent);
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .social-icons i {
+      font-size: 1.5rem;
+      margin-right: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .social-icons i:hover {
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2.5rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .timeline::after {
+        left: 20px;
+      }
+
+      .timeline-item {
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 20px;
+      }
+
+      .timeline-item.right,
+      .timeline-item.left {
+        left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1>Bipllab TaxEdu</h1>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#types">Types</a></li>
+      <li><a href="#importance">Importance</a></li>
+      <li><a href="#india">India</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Mode</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Understanding Taxation</h2>
+    <p>A Beginner-Friendly Introduction to Tax</p>
+    <a href="#about" class="btn">Learn More</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title">
+    <h2>What is Tax?</h2>
+    <p>Understanding the foundation of taxation.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <i class="fa-solid fa-landmark"></i>
+      <h3>Definition</h3>
+      <p>Tax is a compulsory contribution paid by individuals and businesses to the government for public welfare and development.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-money-bill-wave"></i>
+      <h3>Revenue Source</h3>
+      <p>Governments use taxes to fund infrastructure, healthcare, education, defense, and social programs.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-chart-pie"></i>
+      <h3>Economic Impact</h3>
+      <p>Taxes help regulate the economy and support balanced growth across different sectors.</p>
+    </div>
+  </div>
+</section>
+
+<section id="types">
+  <div class="section-title">
+    <h2>Types of Tax</h2>
+    <p>Explore different forms of taxation.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <i class="fa-solid fa-user"></i>
+      <h3>Direct Tax</h3>
+      <p>Taxes paid directly by individuals or organizations to the government.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-store"></i>
+      <h3>Indirect Tax</h3>
+      <p>Taxes collected through goods and services purchased by consumers.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-wallet"></i>
+      <h3>Income Tax</h3>
+      <p>Tax imposed on income earned by individuals and businesses.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-receipt"></i>
+      <h3>GST</h3>
+      <p>Goods and Services Tax applied on most goods and services in India.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-building"></i>
+      <h3>Corporate Tax</h3>
+      <p>Tax charged on profits earned by companies and corporations.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-ship"></i>
+      <h3>Customs Duty</h3>
+      <p>Tax imposed on imported and exported goods across international borders.</p>
+    </div>
+  </div>
+</section>
+
+<section id="importance">
+  <div class="section-title">
+    <h2>Why Tax is Important</h2>
+    <p>Taxes build the foundation of a strong nation.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <i class="fa-solid fa-road"></i>
+      <h3>Infrastructure</h3>
+      <p>Roads, bridges, airports, and railways are developed using tax revenue.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-school"></i>
+      <h3>Education</h3>
+      <p>Public schools, universities, and educational schemes are funded through taxes.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-hospital"></i>
+      <h3>Healthcare</h3>
+      <p>Government hospitals and healthcare programs rely heavily on tax funding.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-shield-halved"></i>
+      <h3>Defense</h3>
+      <p>Taxes support national security and defense operations.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-hand-holding-heart"></i>
+      <h3>Public Welfare</h3>
+      <p>Social welfare schemes and subsidies are financed using taxes.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Tax Benefits Statistics</h2>
+    <p>How taxation contributes to development.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-box">
+      <h3 class="counter" data-target="75">0</h3>
+      <p>Public Infrastructure Projects</p>
+    </div>
+
+    <div class="stat-box">
+      <h3 class="counter" data-target="90">0</h3>
+      <p>Healthcare Support Programs</p>
+    </div>
+
+    <div class="stat-box">
+      <h3 class="counter" data-target="65">0</h3>
+      <p>Education Funding Growth</p>
+    </div>
+  </div>
+</section>
+
+<section id="india">
+  <div class="section-title">
+    <h2>Tax System in India</h2>
+    <p>A simplified overview of India's taxation structure.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item left">
+      <div class="timeline-content">
+        <h3>Income Tax</h3>
+        <p>Levied on earnings of individuals and organizations based on tax slabs.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item right">
+      <div class="timeline-content">
+        <h3>GST</h3>
+        <p>A unified indirect tax system introduced to simplify taxation across India.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item left">
+      <div class="timeline-content">
+        <h3>Corporate Tax</h3>
+        <p>Applicable on company profits and corporate earnings.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item right">
+      <div class="timeline-content">
+        <h3>Customs & Excise</h3>
+        <p>Taxes on imported goods and certain manufactured products.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Benefits of Paying Tax</h2>
+    <p>Taxes contribute to a prosperous society.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <i class="fa-solid fa-globe"></i>
+      <h3>Nation Building</h3>
+      <p>Tax revenue supports long-term national development and growth.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-chart-line"></i>
+      <h3>Economic Growth</h3>
+      <p>Tax-funded investments stimulate industries and employment opportunities.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-users"></i>
+      <h3>Public Services</h3>
+      <p>Improves transportation, sanitation, education, and digital services.</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-scale-balanced"></i>
+      <h3>Legal Compliance</h3>
+      <p>Paying taxes responsibly promotes transparency and lawful governance.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Interactive Learning Zone</h2>
+    <p>Explore taxation through simple interactive tools.</p>
+  </div>
+
+  <div class="card">
+    <h3><i class="fa-solid fa-calculator"></i> Tax Calculator Placeholder</h3>
+    <p>Future enhancement: Add a real-time income tax calculator using JavaScript.</p>
+  </div>
+
+  <div class="quiz">
+    <h3>Quick Quiz</h3>
+    <ul>
+      <li>1. What is GST?</li>
+      <li>2. Which tax is paid directly to the government?</li>
+      <li>3. Why are taxes important for a country?</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-title">
+    <h2>Frequently Asked Questions</h2>
+    <p>Common questions about taxation.</p>
+  </div>
+
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-question">
+        What is the purpose of tax?
+        <span>+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Taxes help governments provide public services and maintain national development.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        What is GST?
+        <span>+</span>
+      </div>
+      <div class="faq-answer">
+        <p>GST is the Goods and Services Tax, a unified indirect tax system in India.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        Why should citizens pay taxes?
+        <span>+</span>
+      </div>
+      <div class="faq-answer">
+        <p>Citizens pay taxes to support infrastructure, welfare, healthcare, and economic growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>TaxEdu</h3>
+      <p>A beginner-friendly educational platform to understand taxation concepts.</p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#about">About Tax</a>
+      <a href="#types">Types of Tax</a>
+      <a href="#india">Tax System in India</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <p>Email: info@taxedu.com</p>
+      <p>Phone: +91 98765 43210</p>
+
+      <div class="social-icons">
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-linkedin"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+  </div>
+
+  <br>
+  <hr>
+  <br>
+  <p style="text-align:center;">© 2026 Bipllab TaxEdu. All Rights Reserved.</p>
+</footer>
+
+<script>
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+  }
+
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+
+    question.addEventListener('click', () => {
+      if(answer.style.maxHeight) {
+        answer.style.maxHeight = null;
+      } else {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  const counters = document.querySelectorAll('.counter');
+
+  counters.forEach(counter => {
+    counter.innerText = '0';
+
+    const updateCounter = () => {
+      const target = +counter.getAttribute('data-target');
+      const current = +counter.innerText;
+      const increment = target / 100;
+
+      if(current < target) {
+        counter.innerText = `${Math.ceil(current + increment)}`;
+        setTimeout(updateCounter, 20);
+      } else {
+        counter.innerText = target + '%';
+      }
+    };
+
+    updateCounter();
+  });
+</script>
+
+</body>
+</html>
